@@ -16,6 +16,8 @@
 -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Use a domestic default NTP source for stable sync in CN networks. -->
+    <string translatable="false" name="config_ntpServer">ntp.ntsc.ac.cn</string>
 
     <!-- Vibrator pattern for feedback about touching a virtual key -->
     <integer-array name="config_virtualKeyVibePattern">
