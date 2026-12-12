@@ -7,7 +7,11 @@ ro.lmk.use_psi=true
 ro.lmk.kill_heaviest_task=true
 ro.lmk.swap_free_low_percentage=15
 ro.lmk.swap_util_max=70
-ro.lmk.thrashing_limit=40
-ro.lmk.thrashing_limit_decay=50
+# With lz4 zram (fast swap-in) transient thrash is cheaper, so tolerate a bit
+# more before killing -> fewer app relaunches (less relaunch jank). Tunable A/B.
+ro.lmk.thrashing_limit=50
+ro.lmk.thrashing_limit_decay=40
 ro.lmk.filecache_min_kb=65536
 ro.lmk.stall_limit_critical=60
+# Keep PSI-driven lmkd (better than static minfree on 3GB Android 12).
+ro.lmk.use_minfree_levels=false
